@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Quốc Tế Thiếu Nhi</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+    font-family:sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+h1{
+    font-size:50px;
+    color:white;
+    margin-top:120px;
+    animation: glow 2s infinite alternate;
+}
+
+p{
+    font-size:25px;
+    color:white;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #fff;}
+to{ text-shadow:0 0 30px yellow;}
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:60px;
+height:80px;
+background:red;
+border-radius:50%;
+animation:fly 10s linear infinite;
+}
+
+@keyframes fly{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Chúc Mừng 1/6 🎉</h1>
+<p>Chúc các bé luôn vui vẻ, học giỏi và nhiều tiếng cười!</p>
+<p>🌈 Happy Children's Day 🌈</p>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+function createBalloon(){
+let balloon=document.createElement("div");
+balloon.className="balloon";
+
+balloon.style.left=Math.random()*100+"vw";
+balloon.style.background=`hsl(${Math.random()*360},70%,60%)`;
+balloon.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>{
+balloon.remove();
+},10000)
+
+}
+
+setInterval(createBalloon,500);
+
+</script>
+
+</body>
+</html>
